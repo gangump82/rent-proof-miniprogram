@@ -1,0 +1,102 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 房源信息 -->
+  <view class="card" wx:if="{{hasHouse}}">
+    <view class="house-header flex-between">
+      <view class="house-info">
+        <view class="house-name">{{house.name}}</view>
+        <view class="house-address text-secondary">{{house.address}}</view>
+      </view>
+      <view class="house-rent">
+        <text class="rent-amount">{{house.deposit}}</text>
+        <text class="rent-unit">元押金</text>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="house-stats flex-between">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.total}}</text>
+        <text class="stat-label">存证总数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num text-primary">{{stats.checkin}}</text>
+        <text class="stat-label">入住存证</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num text-error">{{stats.problem + stats.damage}}</text>
+        <text class="stat-label">问题记录</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num" style="color: #52C41A;">{{stats.repair}}</text>
+        <text class="stat-label">维修记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无房源提示 -->
+  <view class="card" wx:else>
+    <view class="empty-state" style="padding: 48rpx;">
+      <view class="empty-icon">🏠</view>
+      <view class="empty-text mb-24">还没有添加房源</view>
+      <button class="btn btn-primary" bindtap="goAddHouse" style="width: 200rpx; height: 72rpx; font-size: 28rpx;">
+        添加房源
+      </button>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="card">
+    <view class="card-title">快速存证</view>
+    <view class="quick-actions">
+      <view class="action-item" wx:for="{{recordTypes}}" wx:key="type" bindtap="selectType" data-type="{{item.type}}">
+        <view class="action-icon">{{item.icon}}</view>
+        <view class="action-name">{{item.name}}</view>
+        <view class="action-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="card">
+    <view class="card-title">功能</view>
+    <view class="func-list">
+      <view class="func-item flex-between" bindtap="goTimeline">
+        <view class="func-left flex-center">
+          <text class="func-icon">📊</text>
+          <text class="func-name">存证时间线</text>
+        </view>
+        <text class="func-arrow">›</text>
+      </view>
+      <view class="func-item flex-between" bindtap="goExport">
+        <view class="func-left flex-center">
+          <text class="func-icon">📤</text>
+          <text class="func-name">导出证据包</text>
+        </view>
+        <text class="func-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近记录 -->
+  <view class="card" wx:if="{{recentRecords.length > 0}}">
+    <view class="card-title flex-between">
+      <text>最近存证</text>
+      <text class="text-secondary" bindtap="goTimeline">查看全部 ›</text>
+    </view>
+    <view class="recent-list">
+      <view class="recent-item flex" wx:for="{{recentRecords}}" wx:key="id">
+        <view class="recent-type tag tag-{{item.type}}">{{item.typeName}}</view>
+        <view class="recent-info">
+          <view class="recent-note">{{item.note || '无备注'}}</view>
+          <view class="recent-time text-secondary">{{item.createdAtStr}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部快速拍照按钮 -->
+<view class="float-btn" bindtap="quickRecord" wx:if="{{hasHouse}}">
+  <text class="float-btn-icon">📸</text>
+  <text class="float-btn-text">拍照存证</text>
+</view>

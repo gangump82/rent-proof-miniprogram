@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/record/record",
+    "pages/timeline/timeline",
+    "pages/export/export",
+    "pages/helper/helper",
+    "pages/house/house"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1677FF",
+    "navigationBarTitleText": "租房存证",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "tabBar": {
+    "color": "#8C8C8C",
+    "selectedColor": "#1677FF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "存证",
+        "iconPath": "assets/icons/camera.png",
+        "selectedIconPath": "assets/icons/camera-active.png"
+      },
+      {
+        "pagePath": "pages/timeline/timeline",
+        "text": "时间线",
+        "iconPath": "assets/icons/timeline.png",
+        "selectedIconPath": "assets/icons/timeline-active.png"
+      },
+      {
+        "pagePath": "pages/helper/helper",
+        "text": "维权",
+        "iconPath": "assets/icons/helper.png",
+        "selectedIconPath": "assets/icons/helper-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

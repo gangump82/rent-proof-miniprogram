@@ -1,0 +1,167 @@
+/* pages/index/index.wxss */
+
+.house-header {
+  padding-bottom: 16rpx;
+}
+
+.house-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.house-address {
+  font-size: 24rpx;
+}
+
+.house-rent {
+  text-align: right;
+}
+
+.rent-amount {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.rent-unit {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.house-stats {
+  padding-top: 16rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 快捷操作 */
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -12rpx;
+}
+
+.action-item {
+  width: calc(50% - 24rpx);
+  margin: 12rpx;
+  padding: 24rpx;
+  background: var(--bg-color);
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+.action-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.action-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.action-desc {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+/* 功能列表 */
+.func-list {
+  margin: -12rpx 0;
+}
+
+.func-item {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.func-item:last-child {
+  border-bottom: none;
+}
+
+.func-left {
+  justify-content: flex-start;
+}
+
+.func-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.func-name {
+  font-size: 28rpx;
+}
+
+.func-arrow {
+  font-size: 32rpx;
+  color: var(--text-secondary);
+}
+
+/* 最近记录 */
+.recent-list {
+  margin-top: 12rpx;
+}
+
+.recent-item {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.recent-item:last-child {
+  border-bottom: none;
+}
+
+.recent-info {
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.recent-note {
+  font-size: 28rpx;
+  margin-bottom: 4rpx;
+}
+
+.recent-time {
+  font-size: 22rpx;
+}
+
+/* 浮动按钮 */
+.float-btn {
+  position: fixed;
+  right: 32rpx;
+  bottom: 200rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 120rpx;
+  height: 120rpx;
+  background: var(--primary-color);
+  border-radius: 50%;
+  box-shadow: 0 8rpx 24rpx rgba(22, 119, 255, 0.4);
+}
+
+.float-btn-icon {
+  font-size: 40rpx;
+}
+
+.float-btn-text {
+  font-size: 20rpx;
+  color: #FFFFFF;
+  margin-top: 4rpx;
+}

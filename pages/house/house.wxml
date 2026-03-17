@@ -1,0 +1,101 @@
+<!--pages/house/house.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="card-title">房源信息</view>
+    
+    <view class="form-item">
+      <text class="form-label">房源名称 *</text>
+      <input 
+        class="form-input" 
+        placeholder="如：阳光花园3栋502"
+        value="{{house.name}}"
+        data-field="name"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">详细地址</text>
+      <input 
+        class="form-input" 
+        placeholder="北京市朝阳区..."
+        value="{{house.address}}"
+        data-field="address"
+        bindinput="onInputChange"
+      />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">房东信息</view>
+    
+    <view class="form-item">
+      <text class="form-label">房东姓名</text>
+      <input 
+        class="form-input" 
+        placeholder="房东姓名"
+        value="{{house.landlord}}"
+        data-field="landlord"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">房东电话</text>
+      <input 
+        class="form-input" 
+        placeholder="138****1234"
+        type="tel"
+        value="{{house.landlordPhone}}"
+        data-field="landlordPhone"
+        bindinput="onInputChange"
+      />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">租赁信息</view>
+    
+    <view class="form-item">
+      <text class="form-label">租期开始</text>
+      <picker mode="date" value="{{house.rentStart}}" bindchange="onDateChange" data-field="rentStart">
+        <view class="form-picker">{{house.rentStart || '选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">租期结束</text>
+      <picker mode="date" value="{{house.rentEnd}}" bindchange="onDateChange" data-field="rentEnd">
+        <view class="form-picker">{{house.rentEnd || '选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">押金（元）</text>
+      <input 
+        class="form-input" 
+        placeholder="3000"
+        type="number"
+        value="{{house.deposit}}"
+        data-field="deposit"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">月租（元）</text>
+      <input 
+        class="form-input" 
+        placeholder="5000"
+        type="number"
+        value="{{house.monthlyRent}}"
+        data-field="monthlyRent"
+        bindinput="onInputChange"
+      />
+    </view>
+  </view>
+
+  <view class="save-section">
+    <button class="btn btn-primary" bindtap="save">保存房源</button>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+/* pages/house/house.wxss */
+
+.form-picker {
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 24rpx;
+  background: var(--bg-color);
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: var(--text-color);
+}
+
+.save-section {
+  padding: 48rpx 24rpx;
+}

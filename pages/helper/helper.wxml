@@ -1,0 +1,113 @@
+<!--pages/helper/helper.wxml-->
+<view class="container">
+  <!-- 模板列表 -->
+  <view class="card" wx:if="{{!showForm}}">
+    <view class="card-title">选择文档模板</view>
+    
+    <view class="template-list">
+      <view 
+        class="template-item" 
+        wx:for="{{templates}}" 
+        wx:key="id"
+        bindtap="selectTemplate"
+        data-id="{{item.id}}"
+      >
+        <view class="template-icon">{{item.icon}}</view>
+        <view class="template-info">
+          <view class="template-name">{{item.name}}</view>
+          <view class="template-desc text-secondary">{{item.desc}}</view>
+        </view>
+        <text class="template-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 使用提示 -->
+  <view class="card" wx:if="{{!showForm}}">
+    <view class="card-title">使用提示</view>
+    <view class="tips">
+      <view class="tip-item">1. 选择合适的文档模板</view>
+      <view class="tip-item">2. 填写相关信息</view>
+      <view class="tip-item">3. 生成文档并复制</view>
+      <view class="tip-item">4. 建议配合存证记录使用，效果更佳</view>
+    </view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="card" wx:if="{{showForm && !generatedDoc}}">
+    <view class="card-title flex-between">
+      <text>{{currentTemplate.name}}</text>
+      <text class="text-secondary" bindtap="closeForm">关闭</text>
+    </view>
+
+    <view class="form-item" wx:if="{{currentTemplate.fields.indexOf('landlord') >= 0}}">
+      <text class="form-label">房东姓名</text>
+      <input class="form-input" placeholder="房东姓名" value="{{formData.landlord}}" data-field="landlord" bindinput="onInputChange" />
+    </view>
+
+    <view class="form-item" wx:if="{{currentTemplate.fields.indexOf('landlordPhone') >= 0}}">
+      <text class="form-label">房东电话</text>
+      <input class="form-input" placeholder="房东电话" value="{{formData.landlordPhone}}" data-field="landlordPhone" bindinput="onInputChange" />
+    </view>
+
+    <view class="form-item" wx:if="{{currentTemplate.fields.indexOf('deposit') >= 0}}">
+      <text class="form-label">押金金额</text>
+      <input class="form-input" placeholder="押金金额" type="number" value="{{formData.deposit}}" data-field="deposit" bindinput="onInputChange" />
+    </view>
+
+    <view class="form-item" wx:if="{{currentTemplate.fields.indexOf('bankAccount') >= 0}}">
+      <text class="form-label">收款账户</text>
+      <input class="form-input" placeholder="收款账户" value="{{formData.bankAccount}}" data-field="bankAccount" bindinput="onInputChange" />
+    </view>
+
+    <view class="form-item" wx:if="{{currentTemplate.fields.indexOf('problem') >= 0}}">
+      <text class="form-label">问题描述</text>
+      <textarea class="form-textarea" placeholder="请描述具体问题" value="{{formData.problem}}" data-field="problem" bindinput="onInputChange" />
+    </view>
+
+    <view class="form-item" wx:if="{{currentTemplate.fields.indexOf('days') >= 0}}">
+      <text class="form-label">要求维修天数</text>
+      <input class="form-input" placeholder="7" type="number" value="{{formData.days}}" data-field="days" bindinput="onInputChange" />
+    </view>
+
+    <view class="form-item" wx:if="{{currentTemplate.fields.indexOf('reason') >= 0}}">
+      <text class="form-label">解除原因</text>
+      <textarea class="form-textarea" placeholder="请填写解除合同的原因" value="{{formData.reason}}" data-field="reason" bindinput="onInputChange" />
+    </view>
+
+    <view class="form-item" wx:if="{{currentTemplate.fields.indexOf('moveOutDate') >= 0}}">
+      <text class="form-label">计划搬离日期</text>
+      <input class="form-input" placeholder="2026-04-01" value="{{formData.moveOutDate}}" data-field="moveOutDate" bindinput="onInputChange" />
+    </view>
+
+    <view class="form-item" wx:if="{{currentTemplate.fields.indexOf('department') >= 0}}">
+      <text class="form-label">投诉部门</text>
+      <input class="form-input" placeholder="如：住建局、市场监管部门" value="{{formData.department}}" data-field="department" bindinput="onInputChange" />
+    </view>
+
+    <view class="form-item" wx:if="{{currentTemplate.fields.indexOf('evidence') >= 0}}">
+      <text class="form-label">证据材料</text>
+      <textarea class="form-textarea" placeholder="请列出相关证据" value="{{formData.evidence}}" data-field="evidence" bindinput="onInputChange" />
+    </view>
+
+    <view class="save-section">
+      <button class="btn btn-primary" bindtap="generateDoc">生成文档</button>
+    </view>
+  </view>
+
+  <!-- 生成的文档 -->
+  <view class="card" wx:if="{{generatedDoc}}">
+    <view class="card-title flex-between">
+      <text>{{currentTemplate.name}}</text>
+      <text class="text-secondary" bindtap="closeForm">返回</text>
+    </view>
+
+    <view class="doc-content">
+      <text class="doc-text">{{generatedDoc}}</text>
+    </view>
+
+    <view class="save-section">
+      <button class="btn btn-primary" bindtap="copyDoc">复制文档</button>
+    </view>
+  </view>
+</view>

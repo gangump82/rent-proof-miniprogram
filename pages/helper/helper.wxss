@@ -1,0 +1,70 @@
+/* pages/helper/helper.wxss */
+
+.template-list {
+  margin-top: 16rpx;
+}
+
+.template-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.template-item:last-child {
+  border-bottom: none;
+}
+
+.template-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.template-info {
+  flex: 1;
+}
+
+.template-name {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.template-desc {
+  font-size: 24rpx;
+  margin-top: 4rpx;
+}
+
+.template-arrow {
+  font-size: 36rpx;
+  color: var(--text-secondary);
+}
+
+/* 使用提示 */
+.tips {
+  padding: 16rpx;
+  background: var(--bg-color);
+  border-radius: 8rpx;
+}
+
+.tip-item {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  padding: 8rpx 0;
+}
+
+/* 文档内容 */
+.doc-content {
+  padding: 24rpx;
+  background: var(--bg-color);
+  border-radius: 8rpx;
+  white-space: pre-wrap;
+}
+
+.doc-text {
+  font-size: 26rpx;
+  line-height: 1.8;
+}
+
+.save-section {
+  padding: 32rpx 0 0;
+}

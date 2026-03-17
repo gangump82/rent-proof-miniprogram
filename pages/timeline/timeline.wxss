@@ -1,0 +1,142 @@
+/* pages/timeline/timeline.wxss */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  background: #FFFFFF;
+  margin-bottom: 16rpx;
+}
+
+.filter-item {
+  padding: 12rpx 24rpx;
+  font-size: 26rpx;
+  background: var(--bg-color);
+  border-radius: 32rpx;
+  color: var(--text-secondary);
+}
+
+.filter-item.active {
+  background: var(--primary-color);
+  color: #FFFFFF;
+}
+
+/* 时间线 */
+.timeline {
+  padding: 24rpx;
+}
+
+.timeline-item {
+  display: flex;
+  position: relative;
+  padding-bottom: 32rpx;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-date {
+  width: 140rpx;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 24rpx;
+}
+
+.date-day {
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.date-time {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 152rpx;
+  top: 8rpx;
+  width: 20rpx;
+  height: 20rpx;
+  background: var(--primary-color);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 160rpx;
+  top: 32rpx;
+  bottom: 0;
+  width: 2rpx;
+  background: var(--border-color);
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-content {
+  flex: 1;
+  margin-left: 32rpx;
+}
+
+.record-header {
+  margin-bottom: 12rpx;
+}
+
+.record-delete {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.record-note {
+  font-size: 28rpx;
+  margin-bottom: 12rpx;
+}
+
+.record-photos {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -4rpx;
+  margin-bottom: 12rpx;
+}
+
+.record-photo {
+  width: calc(25% - 8rpx);
+  margin: 4rpx;
+  aspect-ratio: 1;
+  border-radius: 8rpx;
+}
+
+.photo-more {
+  width: calc(25% - 8rpx);
+  margin: 4rpx;
+  aspect-ratio: 1;
+  border-radius: 8rpx;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 28rpx;
+}
+
+.record-meta {
+  display: flex;
+  gap: 24rpx;
+  font-size: 22rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  padding-top: 200rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  margin-top: 12rpx;
+}

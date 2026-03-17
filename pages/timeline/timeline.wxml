@@ -1,0 +1,63 @@
+<!--pages/timeline/timeline.wxml-->
+<view class="container">
+  <!-- 筛选 -->
+  <view class="filter-bar">
+    <view 
+      class="filter-item {{filterType === item.value ? 'active' : ''}}" 
+      wx:for="{{filterOptions}}" 
+      wx:key="value"
+      bindtap="onFilterChange"
+      data-value="{{item.value}}"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 时间线 -->
+  <view class="timeline" wx:if="{{filteredRecords.length > 0}}">
+    <view class="timeline-item" wx:for="{{filteredRecords}}" wx:key="id">
+      <view class="timeline-date">
+        <view class="date-day">{{item.dateStr}}</view>
+        <view class="date-time">{{item.timeStr}}</view>
+      </view>
+      
+      <view class="timeline-dot"></view>
+      
+      <view class="timeline-content card" bindtap="viewDetail" data-record="{{item}}">
+        <view class="record-header flex-between">
+          <view class="record-type tag tag-{{item.type}}">{{item.typeName}}</view>
+          <view class="record-delete" catchtap="deleteRecord" data-id="{{item.id}}">删除</view>
+        </view>
+        
+        <view class="record-note" wx:if="{{item.note}}">{{item.note}}</view>
+        
+        <view class="record-photos" wx:if="{{item.photos.length > 0}}" bindtap="previewPhotos" data-photos="{{item.photos}}">
+          <image 
+            class="record-photo" 
+            wx:for="{{item.photos}}" 
+            wx:for-item="photo"
+            wx:key="path"
+            wx:if="{{index < 4}}"
+            src="{{photo.path}}" 
+            mode="aspectFill"
+          />
+          <view class="photo-more" wx:if="{{item.photos.length > 4}}">
+            +{{item.photos.length - 4}}
+          </view>
+        </view>
+        
+        <view class="record-meta text-secondary">
+          <text wx:if="{{item.location}}">📍 已记录位置</text>
+          <text>📷 {{item.photos.length}}张照片</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📭</view>
+    <view class="empty-text">暂无存证记录</view>
+    <view class="empty-hint text-secondary">点击首页"拍照存证"开始记录</view>
+  </view>
+</view>

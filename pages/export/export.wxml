@@ -1,0 +1,62 @@
+<!--pages/export/export.wxml-->
+<view class="container">
+  <!-- 日期筛选 -->
+  <view class="card">
+    <view class="card-title">选择时间范围</view>
+    <view class="date-range">
+      <view 
+        class="range-item {{dateRange === item.value ? 'active' : ''}}"
+        wx:for="{{dateRangeOptions}}"
+        wx:key="value"
+        bindtap="onDateRangeChange"
+        data-value="{{item.value}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="card">
+    <view class="card-title flex-between">
+      <text>选择记录 ({{selectedRecords.length}}/{{records.length}})</text>
+      <text class="text-primary" bindtap="toggleAll">
+        {{selectedRecords.length === records.length ? '取消全选' : '全选'}}
+      </text>
+    </view>
+
+    <view class="record-list">
+      <view 
+        class="record-item flex" 
+        wx:for="{{records}}" 
+        wx:key="id"
+        bindtap="toggleRecord"
+        data-id="{{item.id}}"
+      >
+        <view class="record-checkbox {{selectedRecords.indexOf(item.id) >= 0 ? 'checked' : ''}}">
+          <text wx:if="{{selectedRecords.indexOf(item.id) >= 0}}">✓</text>
+        </view>
+        <view class="record-info">
+          <view class="record-type tag tag-{{item.type}}">{{item.typeName}}</view>
+          <view class="record-time text-secondary">{{item.createdAtStr}}</view>
+          <view class="record-note" wx:if="{{item.note}}">{{item.note}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出按钮 -->
+  <view class="save-section">
+    <button 
+      class="btn btn-primary" 
+      bindtap="exportEvidence"
+      loading="{{isExporting}}"
+      disabled="{{isExporting || selectedRecords.length === 0}}"
+    >
+      {{isExporting ? '导出中...' : '导出证据包'}}
+    </button>
+    <view class="export-tip text-center text-secondary mt-12">
+      将复制证据摘要到剪贴板
+    </view>
+  </view>
+</view>
